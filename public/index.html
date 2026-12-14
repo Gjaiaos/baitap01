@@ -1,0 +1,234 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ExamPro – Thi trắc nghiệm trực tuyến</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script><script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#f4f6fb;--c:#fff;--t:#111827;--m:#6b7280;--p:#2563eb;--pl:#2563eb15;--b:#e5e7eb;--e:#dc2626;--w:#d97706;--ok:#16a34a}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--c:#162033;--t:#e5e7eb;--m:#9ca3af;--b:#2b3a55}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--c);border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center;padding:12px 16px;position:sticky;top:0;z-index:5}
+.tabs{display:flex;max-width:760px;margin:12px auto 0;padding:0 16px;gap:8px}.tabs button{flex:1;background:var(--c);color:var(--m);border:1px solid var(--b)}.tabs button.on{background:var(--p);color:#fff;border-color:var(--p)}
+main{max-width:760px;margin:0 auto;padding:16px}.card{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:18px;margin-bottom:14px}
+h2{margin:0 0 4px;font-size:22px}h3{margin:0 0 4px;font-size:17px}.m{color:var(--m);font-size:14px}a{color:var(--p)}
+button{padding:12px 18px;border:0;border-radius:12px;font:600 15px system-ui;cursor:pointer;background:var(--p);color:#fff}button:disabled{opacity:.6}button.g{background:var(--bg);color:var(--t);border:1px solid var(--b)}button.big{width:100%;padding:16px;font-size:17px}button.r{background:none;color:var(--e);padding:6px}button.ok{background:var(--ok)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.row button{flex:1;min-width:140px}
+.bd{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;font-weight:600}.s1{background:#16a34a20;color:var(--ok)}.s2{background:#d9770620;color:var(--w)}.s3{background:#6b728020;color:var(--m)}
+.info{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px}.info span:nth-child(odd){color:var(--m)}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--p);color:#fff;font-weight:700;margin-right:8px}
+label.f{display:block;font-weight:600;margin-top:14px}label.f small{display:block;font-weight:400;color:var(--m)}input,select{width:100%;margin-top:6px;padding:12px;border:1px solid var(--b);border-radius:12px;background:var(--bg);color:var(--t);font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){.two{grid-template-columns:1fr}}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1.5px solid var(--b);border-radius:12px;margin-top:10px;cursor:pointer}.opt input{width:20px;height:20px;margin:2px 0 0;flex:none}.opt:has(input:checked),.opt.sel{border-color:var(--p);background:var(--pl)}.opt b{display:block}.opt span{color:var(--m);font-size:14px}
+.opt i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700}.opt.ok{border-color:var(--ok);background:#16a34a20}.opt.no{border-color:var(--e);background:#dc262620}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.sum div{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:12px;text-align:center}.sum b{font-size:24px;display:block}
+.st{border-top:1px solid var(--b);padding:12px 0;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.st:first-child{border:0}.pt{font-size:22px;font-weight:700}.hide{display:none!important}
+dialog{border:1px solid var(--b);border-radius:16px;background:var(--c);color:var(--t);width:92%;max-width:560px}video{width:100%;border-radius:12px;background:#000;margin:10px 0}
+.msg{color:var(--e);min-height:20px;font-size:14px}
+textarea{width:100%;margin-top:8px;padding:12px;border:1px solid var(--b);border-radius:12px;background:var(--bg);color:var(--t);font:inherit}.bar{height:10px;background:var(--p);border-radius:6px;min-width:2px}
+
+@media print{body.t{display:none!important}}#app.blur{filter:blur(18px)}body.t{user-select:none}.w{display:grid;grid-template-columns:1fr 210px;gap:16px;align-items:start;max-width:960px;margin:16px auto;padding:0 16px 90px}@media(max-width:760px){.w{grid-template-columns:1fr}aside{order:-1}}aside{position:sticky;top:76px}@media(max-width:760px){aside{position:static}}
+.gr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.gr a{text-align:center;padding:7px 0;border:1px solid var(--b);border-radius:8px;font-size:13px;color:var(--t);text-decoration:none}.gr .d{background:var(--p);color:#fff;border-color:var(--p)}
+#cam{position:fixed;right:12px;bottom:12px;width:120px;aspect-ratio:4/3;background:#000;border-radius:10px;overflow:hidden;border:2px solid var(--e);z-index:6}#cam video{width:100%;height:100%;object-fit:cover;margin:0;border-radius:0}
+.pick{cursor:pointer}.pick input{width:22px;height:22px;margin:0 10px 0 0;vertical-align:middle}.q:has(.pick input:checked){border-color:var(--p)}.q:has(.pick input:not(:checked))>:not(.pick){opacity:.45}.act{position:sticky;bottom:0;z-index:4;box-shadow:0 -6px 16px #0002}
+#warn{display:none;background:var(--e);color:#fff;padding:10px 16px;text-align:center;font-weight:600}.tm{font:700 20px ui-monospace,monospace;color:var(--p)}
+#nt{display:none;position:fixed;top:72px;left:50%;transform:translateX(-50%);background:var(--p);color:#fff;padding:12px 18px;border-radius:12px;z-index:20;max-width:90%;font-weight:600}
+</style></head><body><div id="root"></div><div id="nt"></div>
+<!-- ===== Các màn hình (mỗi màn hình = giao diện + mã riêng, nạp khi cần) ===== -->
+<template id="h-login"><main style="max-width:400px;margin-top:8vh"><div class="card"><h2 id="h">📝 Đăng nhập</h2><p class="m">Hệ thống thi trắc nghiệm trực tuyến</p>
+<input id="u" placeholder="Tên đăng nhập" autocomplete="username"><input id="e" class="hide" type="email" placeholder="Email" autocomplete="email" style="margin-top:10px">
+<input id="p" type="password" placeholder="Mật khẩu" autocomplete="current-password" style="margin-top:10px"><p class="msg" id="er"></p>
+<button class="big" id="go">Đăng nhập</button><p class="m" style="text-align:center">Giáo viên mới? <a href="#" id="sw">Đăng ký</a></p></div></main>
+</template><template id="h-teacher"><header><b>📝 ExamPro</b><span class="m">Cô/Thầy <b id="nm"></b> · <a href="#" onclick="logout()">Thoát</a></span></header>
+<div class="tabs"><button class="on" data-v="home">📋 Đề thi</button><button data-v="res">📊 Kết quả</button><button data-v="cls">👥 Lớp học</button></div>
+<main><section id="home"><button class="big" onclick="go('make')">➕ Tạo đề mới</button><button class="big g" style="margin-top:8px" onclick="go('bank')">🗂 Tạo đề từ ngân hàng câu hỏi</button><button class="big g" id="aib" style="margin-top:8px" onclick="go('ai')">🤖 AI soạn câu hỏi từ câu lệnh</button><h2 style="margin-top:20px">Đề thi của tôi</h2><p class="m">Bấm "Sao chép link" rồi gửi cho học sinh để các em vào thi.</p><div id="list"></div></section>
+<section id="make" class="hide"><button class="g" onclick="go('home')">← Quay lại</button><h2 style="margin-top:14px">Tạo đề mới</h2><p class="m">Chỉ 3 bước, AI sẽ tự chuyển file thành đề trắc nghiệm.</p>
+<div class="card"><h3><span class="num">1</span>Tải file câu hỏi</h3><label class="f">Chọn file (Word, PDF, TXT hoặc ảnh chụp đề)<small>AI sẽ tự tách câu hỏi và đáp án</small><input type="file" id="fl" accept=".txt,.md,.pdf,.docx,.png,.jpg,.jpeg,.webp"></label><label class="f">Tên đề thi<input id="tt" placeholder="Ví dụ: Kiểm tra Toán 12 giữa kỳ"></label><label class="f">Giao cho lớp<small>Chỉ học sinh có mã trong danh sách lớp mới vào thi được</small><select id="csel"><option value="">— Không giới hạn —</option></select></label></div>
+<div class="card"><h3><span class="num">2</span>Thời gian thi</h3><p class="m" style="margin:0">Tính theo giờ Việt Nam. Ngoài khoảng này học sinh không vào thi được.</p>
+<div class="two"><label class="f">Giờ mở đề<input type="datetime-local" id="op"></label><label class="f">Giờ đóng đề<input type="datetime-local" id="cs"></label></div>
+<div class="two"><label class="f">Thời gian làm bài (phút)<input type="number" id="du" value="45" min="1"></label><label class="f">Số câu mỗi học sinh<small>Nhập 0 để lấy tất cả câu</small><input type="number" id="lm" value="0" min="0"></label></div></div>
+<div class="card"><h3><span class="num">3</span>Quy tắc thi</h3>
+<label class="opt"><input type="checkbox" id="sq"><div><b>Trộn thứ tự câu hỏi</b><span>Mỗi học sinh nhận thứ tự câu khác nhau</span></div></label>
+<label class="opt"><input type="checkbox" id="sa"><div><b>Trộn thứ tự đáp án A, B, C, D</b><span>Hạn chế nhìn bài bạn</span></div></label>
+<label class="opt"><input type="checkbox" id="ri"><div><b>Yêu cầu nhập mã học sinh</b><span>Ngoài họ tên, học sinh phải nhập thêm mã/lớp</span></div></label>
+<label class="opt"><input type="checkbox" id="oneip" checked><div><b>Mỗi thiết bị / địa chỉ IP chỉ được làm 1 lần</b><span>Chặn làm lại bằng cùng máy hoặc cùng mạng. Nếu cả lớp dùng chung 1 wifi thì nên tắt mục này.</span></div></label>
+<label class="f">Học sinh nộp bài xong sẽ thấy gì?</label>
+<label class="opt"><input type="radio" name="sh" value="1" checked><div><b>Điểm và đáp án chi tiết</b><span>Xem được câu đúng/sai ngay</span></div></label>
+<label class="opt"><input type="radio" name="sh" value="2"><div><b>Chỉ xem điểm</b><span>Không hiện đáp án</span></div></label>
+<label class="f">Cho phép vi phạm tối đa bao nhiêu lần?<small>Vi phạm = chuyển tab, rời cửa sổ… Quá số lần này bài tự động nộp. Nhập 0 để không giới hạn.</small><input type="number" id="mv" value="3" min="0"></label></div>
+<button class="big" id="mk">✨ Tạo đề bằng AI</button><p class="m" id="msg" style="text-align:center"></p></section>
+<section id="res" class="hide"><h2>Kết quả bài thi</h2><label class="f">Chọn đề<select id="ex" onchange="run(grades)"></select></label><div id="rs" style="margin-top:14px"></div></section><section id="cls" class="hide"><h2>Lớp học</h2><p class="m">Nhập danh sách để chỉ học sinh có tên trong lớp mới thi được. Học sinh chỉ cần nhập mã, hệ thống tự điền họ tên và mỗi mã chỉ làm 1 lần.</p>
+<div class="card"><h3>Tạo lớp mới</h3><input id="cn" placeholder="Tên lớp, ví dụ: 12A1" style="margin-top:8px"><label class="f">File Excel/CSV danh sách<small>Cột A: Mã học sinh · Cột B: Họ và tên · Dòng 1 là tiêu đề</small><input type="file" id="cf" accept=".xlsx,.xls,.csv"></label><button class="big" style="margin-top:12px" onclick="run(mkcls)">Tạo lớp</button></div><div id="cl"></div></section>
+<section id="bank" class="hide"><button class="g" onclick="go('home')">← Quay lại</button><h2 style="margin-top:14px">Tạo đề từ ngân hàng</h2><p class="m">Trộn ngẫu nhiên câu hỏi từ các đề cũ thành đề mới. Quy tắc thi lấy theo đề đầu tiên được chọn.</p>
+<div class="card"><b>Chọn đề nguồn</b><div id="bsrc"></div><label class="f">Tên đề mới<input id="bt"></label><div class="two"><label class="f">Giờ mở<input type="datetime-local" id="bo"></label><label class="f">Giờ đóng<input type="datetime-local" id="bc"></label></div><div class="two"><label class="f">Thời gian (phút)<input type="number" id="bd" value="45"></label><label class="f">Số câu (0 = tất cả)<input type="number" id="bn" value="20"></label></div></div><button class="big" onclick="run(mkbank)">✨ Tạo đề</button></section>
+<section id="ai" class="hide"><button class="g" onclick="go('home')">← Quay lại</button><h2 style="margin-top:14px">🤖 AI soạn câu hỏi</h2><p class="m">Gõ câu lệnh, AI sẽ tự soạn câu hỏi kèm đáp án và lời giải. Bạn xem lại, chọn những câu muốn dùng rồi mới thêm vào đề thi.</p>
+<div class="card"><label class="f">Câu lệnh cho AI<small>Nêu số câu, dạng câu (ABCD hoặc đúng/sai), môn, lớp và chủ đề. Có thể yêu cầu nhiều dạng cùng lúc.</small><textarea id="ac" rows="3" placeholder="Ví dụ: Tạo 100 câu hỏi ABCD môn Toán lớp 12 về hàm số"></textarea></label>
+<div class="row" style="margin-top:8px"><button class="g" onclick="$('ac').value=this.dataset.t" data-t="Tạo 20 câu hỏi ABCD môn Toán lớp 12 về hàm số, mức độ thông hiểu">Toán 12 · 20 câu ABCD</button><button class="g" onclick="$('ac').value=this.dataset.t" data-t="Soạn 10 câu đúng sai môn Lịch sử lớp 9">Sử 9 · 10 câu đúng/sai</button><button class="g" onclick="$('ac').value=this.dataset.t" data-t="Tạo 30 câu ABCD và 10 câu đúng sai môn Hóa học lớp 10">Hóa 10 · 30 ABCD + 10 Đ/S</button></div>
+<label class="f">Thêm câu hỏi vào đâu?<select id="adst"><option value="">➕ Tạo đề thi mới</option></select></label>
+<div id="anew"><label class="f">Tên đề<small>Bỏ trống = AI tự đặt tên</small><input id="at"></label><div class="two"><label class="f">Giờ mở đề<small>Bỏ trống = mở ngay</small><input type="datetime-local" id="ao"></label><label class="f">Giờ đóng đề<small>Bỏ trống = sau 7 ngày</small><input type="datetime-local" id="acl"></label></div><label class="f">Thời gian làm bài (phút)<small>Bỏ trống = AI đề xuất theo số câu</small><input type="number" id="adu" min="1"></label></div></div>
+<button class="big" id="ag">✨ Soạn câu hỏi bằng AI</button><p class="m" id="am" style="text-align:center"></p><div id="ar"></div></section>
+<section id="qe" class="hide"></section><section id="live" class="hide"></section></main>
+<dialog id="dg"><h3>Video giám sát</h3><video id="vd" controls></video><button class="big" onclick="vd.pause();dg.close()">Đóng</button></dialog>
+</template><template id="h-admin"><header><b>📝 ExamPro · Admin</b><a href="#" onclick="logout()">Thoát</a></header>
+<div class="tabs"><button class="on" data-v="us">👩‍🏫 Giáo viên</button><button data-v="ex">📋 Đề thi</button><button data-v="vi">🎥 Video</button><button data-v="st">📈 Hệ thống</button></div>
+<main><section id="us"></section><section id="ex" class="hide"></section><section id="vi" class="hide"></section><section id="st" class="hide"></section></main>
+<dialog id="dg"><h3>Video giám sát</h3><video id="vd" controls></video><button class="big" onclick="vd.pause();dg.close()">Đóng</button></dialog>
+</template><template id="h-exam"><div id="app"></div></template>
+<script type="text/plain" id="j-login">
+var to=r=>mount(r==='admin'?'admin':'teacher');
+var reg=0;$('sw').onclick=e=>{e.preventDefault();reg=!reg;$('e').classList.toggle('hide',!reg);$('h').textContent=reg?'📝 Đăng ký giáo viên':'📝 Đăng nhập';$('go').textContent=reg?'Đăng ký':'Đăng nhập';$('sw').textContent=reg?'Đăng nhập':'Đăng ký';$('er').textContent=''};
+$('go').onclick=async()=>{$('er').style.color='var(--e)';try{
+ if(reg){const u=$('u').value,e=$('e').value,p=$('p').value;if(!/^[a-z0-9_.]{4,}$/i.test(u))throw Error('Tên đăng nhập tối thiểu 4 ký tự (chữ, số, _ .)');if(!/^\S+@\S+\.\S+$/.test(e))throw Error('Email không hợp lệ');if(p.length<6)throw Error('Mật khẩu ≥ 6 ký tự');
+  await api('/register',P({username:u,email:e,password:p}));$('er').style.color='var(--ok)';$('er').textContent='Đăng ký thành công! Vui lòng chờ Admin duyệt.'}
+ else{const d=await api('/login',P({username:$('u').value,password:$('p').value}));Object.assign(localStorage,{tk:d.token,role:d.role,name:d.name});to(d.role)}}catch(x){$('er').textContent=x.message}};
+</script><script type="text/plain" id="j-teacher">
+guard('teacher');let EX=[],R=[],CL=[],LV;const ids=['home','make','res','qe','live','cls','bank','ai'],go=v=>{clearInterval(LV);show(v,ids)};
+document.querySelector('.tabs').onclick=e=>e.target.dataset.v&&go(e.target.dataset.v);
+async function load(){EX=await api('/exams');CL=await api('/classes');clsView();$('list').innerHTML=EX.length?EX.map(e=>{const[c,l]=status(e);return`<div class="card"><h3>${esc(e.title)}</h3><span class="bd ${c}">${l}</span>
+ <div class="info"><span>Nội dung</span><span>${e.total_q} câu · ${e.duration_min} phút</span><span>Mở đề</span><span>${fmt(e.open_at)}</span><span>Đóng đề</span><span>${fmt(e.close_at)}</span><span>Đã làm</span><span>${e.n} học sinh</span></div>
+ <div class="row"><button onclick="cp('${e.code}')">🔗 Sao chép link</button><button class="g" onclick="view(${e.id})">📊 Xem kết quả</button></div><button class="r" onclick="del(${e.id})">Xóa đề</button></div>`}).join(''):'<div class="card m">Chưa có đề nào. Bấm "Tạo đề mới" để bắt đầu.</div>';
+ $('ex').innerHTML=EX.map(e=>`<option value="${e.id}">${esc(e.title)}</option>`).join('');if(EX.length)await grades()}
+var cp=c=>{const u=location.origin+'/?exam='+c;navigator.clipboard?.writeText(u);prompt('Link làm bài (đã sao chép), gửi cho học sinh:',u)};
+var del=id=>confirm('Bạn chắc chắn muốn xóa đề này?')&&run(async()=>{await api('/exams/'+id,{method:'DELETE'});await load()});
+var view=id=>{go('res');$('ex').value=id;run(grades)};
+function clsView(){$('cl').innerHTML=CL.map(c=>`<div class="card st"><div><b>${esc(c.name)}</b><div class="m">${c.n} học sinh</div></div><button class="r" onclick="delcls(${c.id})">Xóa</button></div>`).join('')||'<div class="card m">Chưa có lớp nào.</div>';
+ $('csel').innerHTML='<option value="">— Không giới hạn —</option>'+CL.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+{const k=$('adst').value;$('adst').innerHTML='<option value="">➕ Tạo đề thi mới</option>'+EX.map(e=>`<option value="${e.id}">${esc(e.title)} (${e.total_q} câu)</option>`).join('');$('adst').value=k}
+ $('bsrc').innerHTML=EX.map(e=>`<label class="opt"><input type="checkbox" value="${e.id}"><div><b>${esc(e.title)}</b><span>${e.total_q} câu</span></div></label>`).join('')}
+async function mkcls(){const f=$('cf').files[0];if(!$('cn').value||!f)throw Error('Nhập tên lớp và chọn file danh sách');
+ const wb=XLSX.read(await f.arrayBuffer(),{type:'array',codepage:65001}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''}).slice(1).map(r=>({code:String(r[0]).trim(),name:String(r[1]).trim()})).filter(x=>x.code&&x.name);
+ if(!rows.length)throw Error('Không đọc được học sinh nào (cột A: mã, cột B: họ tên)');await api('/classes',P({name:$('cn').value,students:rows}));alert('Đã tạo lớp với '+rows.length+' học sinh');$('cn').value='';$('cf').value='';await load()}
+var delcls=id=>confirm('Xóa lớp này?')&&run(async()=>{await api('/classes/'+id,{method:'DELETE'});await load()});
+async function mkbank(){const src=[...document.querySelectorAll('#bsrc input:checked')].map(x=>+x.value);if(!src.length||!$('bt').value||!$('bo').value||!$('bc').value)throw Error('Chọn đề nguồn, đặt tên và giờ mở/đóng');
+ const z=v=>new Date(v+'+07:00').toISOString(),r=await api('/exams/from-bank',P({title:$('bt').value,sources:src,open_at:z($('bo').value),close_at:z($('bc').value),duration_min:+$('bd').value,count:+$('bn').value}));alert('Đã tạo đề với '+r.questions+' câu');await load();go('home')}
+async function grades(){const id=$('ex').value,[r,st]=await Promise.all([api('/exams/'+id+'/results'),api('/exams/'+id+'/stats')]);R=r;
+ const tools=`<div class="row" style="margin:0 0 14px"><button class="g" onclick="live(${id})">👁 Xem trực tiếp</button><button class="g" onclick="qed(${id})">✏ Sửa câu hỏi</button><button class="g" onclick="csv()">📥 Xuất Excel</button></div>`;
+ if(!r.length)return $('rs').innerHTML=tools+'<div class="card m">Chưa có học sinh nào nộp bài.</div>';
+ const d=r.filter(x=>x.score!=null),avg=d.length?(d.reduce((a,x)=>a+x.score,0)/d.length).toFixed(1):'–';
+ $('rs').innerHTML=tools+`<div class="sum"><div><b>${d.length}</b><span class="m">Bài đã nộp</span></div><div><b>${avg}</b><span class="m">Điểm trung bình</span></div><div><b>${r.filter(x=>x.violations).length}</b><span class="m">Có vi phạm</span></div></div>`+
+ `<div class="card"><h3>Phổ điểm</h3>`+st.dist.map((n,i)=>`<div class="m" style="display:flex;gap:8px;align-items:center"><span style="width:44px">${i}–${i+1}</span><div class="bar" style="width:${st.n?n/st.n*70:0}%"></div>${n}</div>`).join('')+`<h3 style="margin-top:12px">Câu sai nhiều nhất</h3>`+(st.hard.map(h=>`<div class="m">${h.rate}% sai · ${esc(String(h.content).slice(0,80))}</div>`).join('')||'<span class="m">Chưa có dữ liệu</span>')+`</div><div class="card" style="padding:4px 18px">`+
+ r.map(a=>`<div class="st"><div><b>${esc(a.student_name)}</b> <span class="m">${esc(a.student_code||'')}</span><div class="m">🕐 Giờ làm: ${fmt(a.started_at)}</div><div class="m">⏱ Thời gian làm bài: ${a.submitted_at?dur(a.started_at,a.submitted_at):'đang làm'} · IP: ${esc(a.ip||'')}</div><div class="m">${a.violations?'⚠ Vi phạm '+a.violations+' lần: '+esc(a.log||''):'✅ Không vi phạm'}</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pt">${a.score??'…'}</span><button class="g" onclick="ext(${a.id})">⏱ Thêm giờ</button>${a.rec_id?`<button class="g" onclick="playVideo(${a.rec_id})">▶ Video</button>`:''}</div></div>`).join('')+'</div>'}
+var ext=id=>{const m=prompt('Cộng thêm bao nhiêu phút? (bài đã nộp sẽ được mở lại để làm tiếp)','10');m&&run(async()=>{await api('/attempts/'+id+'/extend',P({minutes:+m}));await grades()})};
+function csv(){const rows=[['Họ tên','Mã','Điểm','Giờ làm','Thời gian làm bài','Vi phạm','IP'],...R.map(a=>[a.student_name,a.student_code||'',a.score??'',fmt(a.started_at),a.submitted_at?dur(a.started_at,a.submitted_at):'đang làm',a.violations,a.ip||''])];
+ const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(c=>{c=String(c);return '"'+(/^[=+\-@\t\r]/.test(c)?"'"+c:c).replace(/"/g,'""')+'"'}).join(',')).join('\n')],{type:'text/csv'}));l.download='bang-diem.csv';l.click()}
+async function live(id){go('live');$('live').innerHTML='<button class="g" onclick="go(\'res\')">← Quay lại</button><h2 style="margin-top:14px">Xem trực tiếp</h2><p class="m">Hình cập nhật mỗi vài giây và không được lưu lại. Video kèm âm thanh đầy đủ xem ở mục Kết quả sau khi học sinh nộp bài.</p><button class="g" onclick="notify('+id+')">📢 Gửi thông báo cho cả phòng thi</button><div id="lv" style="margin-top:12px"></div>';
+ const tick=async()=>{const l=await api('/exams/'+id+'/live').catch(()=>[]);$('lv').innerHTML=l.length?'<div class="two">'+l.map(a=>`<div class="card"><b>${esc(a.student_name)}</b> <span class="m">⚠ ${a.violations}</span><button class="r" style="float:right" onclick="force(${a.id},${id})">⛔ Buộc nộp</button><img style="width:100%;border-radius:10px;margin-top:6px" src="/api/live/${a.id}?t=${TK()}&_=${Date.now()}"></div>`).join('')+'</div>':'<div class="card m">Hiện chưa có học sinh nào đang làm bài.</div>'};tick();LV=setInterval(tick,3000)}
+async function qed(id){go('qe');const qs=await api('/exams/'+id+'/questions');
+ $('qe').innerHTML=`<button class="g" onclick="go('res')">← Quay lại</button><h2 style="margin-top:14px">Sửa câu hỏi (${qs.length})</h2><button class="g" onclick="regrade(${id})">🔄 Chấm lại các bài đã nộp</button><p class="m">Mỗi dòng ở ô đáp án là một đáp án. "Đáp án đúng" nhập số thứ tự (1 = A, 2 = B…). Có thể dùng công thức dạng $x^2$.</p>`+
+ [...qs,{id:'new',content:'',options:['','','',''],correct_index:0}].map((q,i)=>`<div class="card"><b>${q.id==='new'?'➕ Thêm câu mới':'Câu '+(i+1)}</b><textarea id="c${q.id}" rows="2" placeholder="Nội dung câu hỏi">${esc(q.content)}</textarea><textarea id="o${q.id}" rows="4" placeholder="Mỗi dòng một đáp án">${esc(q.options.join('\n'))}</textarea><label class="f">Đáp án đúng (số thứ tự)<input id="k${q.id}" type="number" min="1" value="${q.correct_index+1}"></label>${q.explanation?`<p class="m">💡 ${esc(q.explanation)}</p>`:''}<div class="row"><button onclick="sq_('${q.id}',${id})">💾 Lưu</button>${q.id==='new'?'':`<button class="g" onclick="dq(${q.id},${id})">🗑 Xóa</button>`}</div></div>`).join('')}
+var sq_=(q,e)=>run(async()=>{await api('/exams/'+e+'/questions/'+q,{method:'PUT',body:JSON.stringify({content:$('c'+q).value,options:$('o'+q).value.split('\n').map(x=>x.trim()).filter(Boolean),correct_index:+$('k'+q).value-1})});alert('Đã lưu');qed(e)});
+var dq=(q,e)=>confirm('Xóa câu này?')&&run(async()=>{await api('/exams/'+e+'/questions/'+q,{method:'DELETE'});qed(e)});
+$('mk').onclick=()=>run(async()=>{if(!$('fl').files[0]||!$('tt').value||!$('op').value||!$('cs').value)throw Error('Vui lòng chọn file, đặt tên đề và chọn giờ mở/đóng đề');
+ const fd=new FormData(),z=v=>new Date(v+'+07:00').toISOString();fd.append('file',$('fl').files[0]);
+ Object.entries({title:$('tt').value,duration_min:$('du').value,question_limit:$('lm').value,open_at:z($('op').value),close_at:z($('cs').value),shuffle_q:$('sq').checked?1:0,shuffle_a:$('sa').checked?1:0,require_id:$('ri').checked?1:0,class_id:$('csel').value,one_per_device:$('oneip').checked?1:0,show_answers:document.querySelector('[name=sh]:checked').value,max_violations:$('mv').value}).forEach(([k,v])=>fd.append(k,v));
+ $('mk').disabled=true;$('msg').textContent='AI đang đọc file, vui lòng chờ…';try{const r=await api('/exams',{method:'POST',body:fd});alert('Đã tạo đề với '+r.questions+' câu');await load();go('home')}finally{$('mk').disabled=false;$('msg').textContent=''}});
+var notify=id=>{const t=prompt('Nội dung thông báo gửi tới tất cả thí sinh đang thi:');t&&run(async()=>{await api('/exams/'+id+'/announce',P({text:t}));alert('Đã gửi thông báo')})};
+var force=(a,e)=>confirm('Buộc học sinh này nộp bài ngay?')&&run(async()=>{await api('/attempts/'+a+'/force-submit',{method:'POST'});live(e)});
+var regrade=id=>confirm('Chấm lại toàn bộ bài đã nộp theo đáp án hiện tại?')&&run(async()=>{const r=await api('/exams/'+id+'/regrade',{method:'POST'});alert('Đã chấm lại '+r.n+' bài');grades()});
+var AJ=null,aiId=null,aiMj=()=>window.renderMathInElement&&renderMathInElement($('ar'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+$('adst').onchange=()=>$('anew').classList.toggle('hide',!!$('adst').value);
+$('ag').onclick=()=>run(async()=>{const c=$('ac').value.trim();if(c.length<5)throw Error('Hãy nhập câu lệnh cho AI');
+ const z=v=>v?new Date(v+'+07:00').toISOString():'',d=$('adst').value,b={command:c};
+ if(d)b.exam_id=+d;else{b.title=$('at').value;b.open_at=z($('ao').value);b.close_at=z($('acl').value);b.duration_min=$('adu').value;if(!b.open_at!==!b.close_at)throw Error('Hãy nhập cả giờ mở và giờ đóng, hoặc để trống cả hai')}
+ if(AJ&&!AJ.saved&&!confirm('Bản nháp đang có chưa được lưu và sẽ bị thay thế. Soạn mới?'))return;
+ $('ag').disabled=true;$('ar').innerHTML='';AJ=null;aiFlag(0);$('am').textContent='AI đang phân tích câu lệnh…';
+ try{const j=await api('/ai/generate',P(b));await aiWait(j.id,j.total)}finally{$('ag').disabled=false;$('am').textContent=''}});
+async function aiWait(id,total){for(;;){const r=await api('/ai/generate/'+id);if(r.status==='error')throw Error(r.error);if(r.status==='done'){aiId=id;return aiShow(r)}
+ $('am').textContent='AI đang soạn… '+r.done+'/'+(r.total||total)+' câu (đề lớn có thể mất vài phút, vui lòng không đóng trang)';await new Promise(z=>setTimeout(z,2500))}}
+var aiFlag=on=>$('aib').textContent='🤖 AI soạn câu hỏi từ câu lệnh'+(on?' · có bản nháp chưa lưu':''),
+ aiCard=(q,i,pick)=>`<div class="card q">${pick?`<label class="pick m" style="display:block"><input type="checkbox" value="${i}" checked>Câu ${i+1}</label>`:`<div class="m">Câu ${i+1}</div>`}<p style="margin:4px 0 8px">${esc(q.content)}</p>${q.options.map((o,j)=>`<div class="opt ${j===q.correct?'ok':''}"><i>${'ABCDEFGH'[j]}</i><div>${esc(o)}</div></div>`).join('')}${q.explanation?`<p class="m">💡 ${esc(q.explanation)}</p>`:''}</div>`,
+ aiBoxes=()=>[...$('ar').querySelectorAll('.pick input')],
+ aiCount=()=>{const n=aiBoxes().filter(x=>x.checked).length;$('asv').textContent=n?`✔ Thêm ${n} câu vào đề`:'Chưa chọn câu nào';$('asv').disabled=!n;$('asn').textContent=`Đã chọn ${n}/${AJ.questions.length} câu`},
+ aiAll=on=>{aiBoxes().forEach(x=>x.checked=on);aiCount()};
+function aiShow(r){AJ=r;aiFlag(!r.saved);
+ $('ar').innerHTML=`<div class="card"><h3>AI đã soạn ${r.questions.length} câu cho đề "${esc(r.title)}"</h3><p class="m">Chưa lưu. Bỏ tick những câu bạn không muốn dùng, đáp án đúng có viền xanh. ${r.existing?'Câu được chọn sẽ thêm vào đề có sẵn.':'Đề mới được tạo khi bạn bấm thêm.'}</p>${r.warn?`<p class="msg">⚠ ${esc(r.warn)}</p>`:''}<div class="row"><button class="g" onclick="aiAll(true)">Chọn tất cả</button><button class="g" onclick="aiAll(false)">Bỏ chọn tất cả</button><button class="g" onclick="aiDrop()">🗑 Bỏ bản nháp</button></div></div>`+
+ r.questions.map((q,i)=>aiCard(q,i,true)).join('')+`<div class="card act"><div class="m" id="asn"></div><button class="big ok" id="asv" onclick="aiSave()"></button></div>`;
+ $('ar').onchange=e=>e.target.closest('.pick')&&aiCount();aiCount();aiMj()}
+var aiSave=()=>run(async()=>{const picked=aiBoxes().filter(x=>x.checked).map(x=>+x.value);$('asv').disabled=true;
+ let r;try{r=await api('/ai/generate/'+aiId+'/save',P({picked}))}catch(e){$('asv').disabled=false;throw e}
+ AJ={...r,saved:true,questions:picked.map(i=>AJ.questions[i])};aiFlag(0);
+ $('ar').innerHTML=`<div class="card"><h3>✅ Đã thêm ${r.added} câu vào đề "${esc(r.title)}"</h3><p class="m">${r.created?'Đã tạo đề thi mới.':'Đã thêm vào đề có sẵn.'}</p><div class="row"><button onclick="aiDoc()">📥 Tải file Word (có đáp án)</button><button class="g" onclick="cp('${esc(r.code)}')">🔗 Sao chép link làm bài</button><button class="g" onclick="qed(${r.exam_id})">✏ Sửa câu hỏi</button></div></div>`+AJ.questions.map((q,i)=>aiCard(q,i)).join('');
+ aiMj();scrollTo(0,0);await load()});
+var aiDrop=()=>confirm('Bỏ toàn bộ câu hỏi trong bản nháp này?')&&run(async()=>{await api('/ai/generate/'+aiId,{method:'DELETE'});AJ=null;$('ar').innerHTML='';aiFlag(0)});
+// mở lại bản nháp chưa lưu sau khi tải lại trang
+var aiRestore=()=>run(async()=>{const d=await api('/ai/draft');if(!d.id)return;aiFlag(1);$('ag').disabled=true;try{await aiWait(d.id,0)}finally{$('ag').disabled=false;$('am').textContent=''}});
+function aiDoc(){const r=AJ,L=q=>q.options.length===2?q.options[q.correct]:'ABCD'[q.correct]+'. '+q.options[q.correct],
+ h='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+esc(r.title)+'</title></head><body><h2>'+esc(r.title)+'</h2>'+
+ r.questions.map((q,i)=>'<p><b>Câu '+(i+1)+'.</b> '+esc(q.content)+'</p>'+q.options.map((o,j)=>'<p style="margin-left:24px">'+'ABCDEFGH'[j]+'. '+esc(o)+'</p>').join('')).join('')+
+ '<br><h3>ĐÁP ÁN VÀ LỜI GIẢI</h3>'+r.questions.map((q,i)=>'<p><b>Câu '+(i+1)+':</b> '+esc(L(q))+(q.explanation?' – '+esc(q.explanation):'')+'</p>').join('')+'</body></html>';
+ const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+h],{type:'application/msword'}));l.download='de-thi-ai.doc';l.click()}
+
+run(load);aiRestore();
+</script><script type="text/plain" id="j-admin">
+guard('admin');const ids=['us','ex','vi','st'];document.querySelector('.tabs').onclick=e=>e.target.dataset.v&&show(e.target.dataset.v,ids);
+var L={pending:['s2','⏳ Chờ duyệt'],active:['s1','🟢 Hoạt động'],rejected:['s3','Đã từ chối'],locked:['s3','🔒 Đã khóa']};
+var set=(id,s)=>run(async()=>{await api('/admin/users/'+id+'/status',P({status:s}));await load()});
+async function load(){const[u,e,v,t]=await Promise.all([api('/admin/users'),api('/exams'),api('/recordings'),api('/admin/stats')]);
+ $('us').innerHTML=u.length?u.map(x=>`<div class="card"><h3>${esc(x.username)} <span class="bd ${L[x.status][0]}">${L[x.status][1]}</span></h3><div class="m">${esc(x.email||'')}</div><div class="row">`+
+  (x.status!=='active'?`<button class="ok" onclick="set(${x.id},'active')">✔ Duyệt / Mở khóa</button>`:`<button class="g" onclick="set(${x.id},'locked')">🔒 Khóa</button>`)+(x.status==='pending'?`<button class="g" onclick="set(${x.id},'rejected')">✖ Từ chối</button>`:'')+`<button class="g" onclick="pw(${x.id})">🔑 Đặt lại mật khẩu</button></div></div>`).join(''):'<div class="card m">Chưa có giáo viên đăng ký.</div>';
+ $('ex').innerHTML=e.map(x=>{const[c,l]=status(x);return`<div class="card"><h3>${esc(x.title)}</h3><span class="bd ${c}">${l}</span><div class="m">GV: ${esc(x.teacher)} · ${x.total_q} câu · ${x.n} lượt · ${fmt(x.open_at)} → ${fmt(x.close_at)}</div><button class="r" onclick="confirm('Xóa đề?')&&run(async()=>{await api('/exams/${x.id}',{method:'DELETE'});load()})">Xóa đề</button></div>`}).join('')||'<div class="card m">Chưa có đề.</div>';
+ stats(t);$('vi').innerHTML=v.map(x=>`<div class="card st"><div><b>${esc(x.student_name)}</b><div class="m">${esc(x.title)} · ${fmt(x.created_at+'Z')}</div></div><button class="g" onclick="playVideo(${x.id})">▶ Xem</button></div>`).join('')||'<div class="card m">Chưa có video.</div>'}
+var pw=id=>{const p=prompt('Mật khẩu mới (≥ 6 ký tự):');p&&run(async()=>{await api('/admin/users/'+id+'/password',P({password:p}));alert('Đã đổi mật khẩu')})};
+function stats(t){$('st').innerHTML=`<div class="sum"><div><b>${t.teachers}</b><span class="m">Giáo viên</span></div><div><b>${t.exams}</b><span class="m">Đề thi</span></div><div><b>${t.attempts}</b><span class="m">Lượt làm bài</span></div></div><div class="card"><h3>🎥 Kho video</h3><div class="m">${t.videos} video · ${t.mb} MB · tự xóa sau ${t.days} ngày (đổi bằng VIDEO_DAYS trong .env)</div></div><div class="card"><h3>Nhật ký hoạt động</h3>`+(t.logs.map(l=>`<div class="m">${fmt(l.created_at+'Z')} · <b>${esc(l.user)}</b> · ${esc(l.action)} ${esc(l.detail||'')}</div>`).join('')||'<span class="m">Chưa có</span>')+'</div>'}
+run(load);
+</script><script type="text/plain" id="j-exam">
+var code=new URLSearchParams(location.search).get('exam'),app=$('app');let NT,lastN,FR,FD,VIO,AT=localStorage['at_'+code]||'',rec,chunks=[],ans={},stream,tk,last=0,guarded=0,DONE=0;
+var A=(u,o)=>api('/attempt'+u,o,{'x-attempt':AT});const card=h=>`<main style="max-width:480px;margin-top:6vh">${h}</main>`;
+async function intro(){const i=await api('/public/exam/'+code);
+ app.innerHTML=card(`<div class="card"><h2>${esc(i.title)}</h2><p class="m">Mở: ${fmt(i.open_at)} – Đóng: ${fmt(i.close_at)} (GMT+7)<br>Thời gian làm bài: ${i.duration_min} phút</p>
+ ${i.roster?'':'<input id="n" placeholder="Họ và tên">'}${i.require_id||i.roster?'<input id="c" placeholder="Mã học sinh" style="margin-top:10px">':''}
+ <p class="m">📷 Bài thi được ghi hình và âm thanh. Bạn cần cho phép Camera + Micro, không chuyển tab hay rời khỏi trang thi.</p><button class="big" onclick="run(begin)">Bắt đầu làm bài</button></div>`);
+ if(AT){try{const s=await A('/state');if(!s.done)return startExam(s,true)}catch{}}}
+async function begin(){const n=$('n')?$('n').value.trim():'roster';if(!n)throw Error('Vui lòng nhập họ tên');
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},frameRate:{ideal:15}},audio:true})}catch{throw Error('Bắt buộc cho phép Camera và Micro để thi')}
+ const d=await api('/public/exam/'+code+'/start',P({name:n,student_code:$('c')?.value,device_id:localStorage.dev||(localStorage.dev=crypto.randomUUID())}));AT=d.token;localStorage['at_'+code]=AT;startExam(d)}
+async function startExam(d,resume){ans=d.answers||{};
+ if(!stream){try{stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480},frameRate:{ideal:15}},audio:true})}catch{return alert('Cần cho phép Camera + Micro để tiếp tục thi')}}
+ chunks=[];rec=null;try{const mt=['video/webm;codecs=vp8,opus','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(mt){rec=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:3e5,audioBitsPerSecond:32e3});rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);rec.start(5000)}}catch{rec=null}document.documentElement.requestFullscreen?.().catch(()=>{});
+ document.body.className='t';wm((d.name||'')+' · '+AT.slice(0,6)+' · '+new Date().toLocaleString('vi-VN'));const Q=d.questions;
+ app.innerHTML=`<div id="warn"></div><header><div><b>${esc(d.title)}</b><div class="m" id="pg"></div></div><div class="m" id="vi"></div><div class="tm" id="tm"></div></header><div class="w"><div id="qs">`+
+ Q.map((q,i)=>`<div class="card" id="q${i}"><div class="m">Câu ${i+1}/${Q.length}</div><p style="font-size:17px;margin:4px 0 10px">${esc(q.content)}</p>${q.options.map((o,j)=>`<div class="opt ${ans[q.id]===j?'sel':''}" data-q="${q.id}" data-i="${i}" data-o="${j}"><i>${'ABCDEFGH'[j]}</i><div>${esc(o)}</div></div>`).join('')}</div>`).join('')+
+ `<button class="big ok" onclick="ask()">Nộp bài</button></div><aside><div class="card"><div class="gr">${Q.map((q,i)=>`<a href="#q${i}" id="g${i}" class="${ans[q.id]!=null?'d':''}">${i+1}</a>`).join('')}</div><button class="big ok" onclick="ask()">Nộp bài</button></div></aside></div><div id="cam"></div>`;
+ const v=document.createElement('video');v.srcObject=stream;v.muted=v.autoplay=v.playsInline=true;$('cam').append(v);watch(v);prog(Q.length);vio(d.violations,d.max_violations);
+ $('qs').onclick=e=>{const o=e.target.closest('.opt');if(!o)return;ans[o.dataset.q]=+o.dataset.o;document.querySelectorAll(`#q${o.dataset.i} .opt`).forEach(x=>x.classList.toggle('sel',x===o));$('g'+o.dataset.i).classList.add('d');prog(Q.length);clearTimeout(sv);sv=setTimeout(()=>A('/save',P({answers:ans})).catch(()=>{}),500)};
+ const off=(d.now||Date.now())-Date.now();tk=setInterval(()=>{const r=Math.max(0,Math.floor((d.deadline-(Date.now()+off))/1e3));$('tm').textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');if(!r)run(submit)},500);guard_(d);mj();poll();NT=setInterval(poll,8000)}
+var sv;const prog=n=>$('pg').textContent=`Đã làm ${Object.keys(ans).length}/${n} câu`,vio=(v,m)=>$('vi').textContent=`Vi phạm: ${v}${m?'/'+m:''}`,ask=()=>confirm('Bạn chắc chắn muốn nộp bài?')&&run(submit);
+function guard_(d){if(guarded)return;guarded=1;const v=VIO=(t,det)=>{if(Date.now()-last<3000||!AT||DONE)return;last=Date.now();A('/violation',P({type:t,detail:det||''})).then(r=>{vio(r.violations,d.max_violations);$('warn').style.display='block';$('warn').textContent='⚠ '+t+' – đã ghi vào nhật ký';if(r.locked)run(submit)}).catch(()=>{})};
+ document.addEventListener('visibilitychange',()=>document.hidden&&v('Chuyển tab'));addEventListener('blur',()=>v('Rời cửa sổ thi'));
+ addEventListener('resize',()=>{if(outerWidth<screen.availWidth*.9||outerHeight<screen.availHeight*.8)v('Thay đổi cửa sổ (nổi/chia đôi màn hình)')});document.addEventListener('fullscreenchange',()=>!document.fullscreenElement&&v('Thoát toàn màn hình'));
+ const bl=on=>$('app').classList.toggle('blur',on);addEventListener('blur',()=>bl(1));addEventListener('focus',()=>bl(0));document.addEventListener('visibilitychange',()=>bl(document.hidden));
+ document.addEventListener('keyup',e=>{if(e.key==='PrintScreen'){navigator.clipboard?.writeText(' ').catch(()=>{});v('Nghi chụp màn hình (PrintScreen)')}});
+ document.addEventListener('keydown',e=>{if(e.key==='Meta'||e.metaKey&&e.shiftKey)v('Nghi chụp màn hình (phím Windows/Cmd)')});
+ ['contextmenu','copy','cut','paste','dragstart'].forEach(e=>document.addEventListener(e,x=>x.preventDefault()));
+ document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.key==='F12'||e.key==='PrintScreen'||(e.ctrlKey||e.metaKey)&&['c','v','x','u','p','s','a'].includes(k)||e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(k)){e.preventDefault();v('Dùng phím tắt bị cấm',e.key)}})}
+async function submit(){DONE=1;clearInterval(tk);clearInterval(FR);clearInterval(FD);clearInterval(NT);await A('/save',P({answers:ans})).catch(()=>{});
+ if(rec&&rec.state!=='inactive'){await new Promise(r=>{rec.onstop=r;rec.stop()});stream.getTracks().forEach(t=>t.stop());const fd=new FormData();fd.append('video',new Blob(chunks,{type:'video/webm'}),'r.webm');await A('/recording',{method:'POST',body:fd}).catch(()=>{})}
+ let r;for(let i=0;;i++){try{r=await A('/submit',{method:'POST'});break}catch(e){if(i>=3)throw e;await new Promise(z=>setTimeout(z,1500*(i+1)))}}localStorage.removeItem('at_'+code);document.exitFullscreen?.().catch(()=>{});document.body.className='';
+ app.innerHTML=card(`<div class="card" style="text-align:center"><h2>✅ Đã nộp bài</h2><p>Điểm của bạn</p><div style="font-size:48px;font-weight:800;color:var(--p)">${r.score}</div></div>`)+(r.detail?`<main style="margin-top:0">`+r.detail.map((q,i)=>`<div class="card"><div class="m">Câu ${i+1}</div><p>${esc(q.content)}</p>${q.options.map((o,j)=>`<div class="opt ${j===q.correct?'ok':j===q.chosen?'no':''}"><i>${'ABCDEFGH'[j]}</i><div>${esc(o)}</div></div>`).join('')}</div>`).join('')+'</main>':'');mj()}
+var mj=()=>window.renderMathInElement&&renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});
+function wm(t){const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="170"><text x="10" y="100" font-size="15" fill="gray" fill-opacity=".4" transform="rotate(-25 10 100)">${esc(t)}</text></svg>`;const d=document.createElement('div');d.id='wm';d.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:9;background:url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';document.body.append(d)}
+function watch(v){const cv=document.createElement('canvas');FR=setInterval(()=>{if(!v.videoWidth)return;cv.width=320;cv.height=Math.round(320*v.videoHeight/v.videoWidth);cv.getContext('2d').drawImage(v,0,0,cv.width,cv.height);
+ cv.toBlob(b=>b&&fetch('/api/attempt/frame',{method:'POST',headers:{'x-attempt':AT,'Content-Type':'image/jpeg'},body:b}).catch(()=>{}),'image/jpeg',.5)},2500);
+ const fd='FaceDetector' in window?new FaceDetector({fastMode:true}):null;let an,buf;try{const ac=new AudioContext();an=ac.createAnalyser();ac.createMediaStreamSource(stream).connect(an);buf=new Uint8Array(an.fftSize)}catch{}
+ let n=0;FD=setInterval(async()=>{let m='';if(fd&&v.videoWidth){const f=await fd.detect(v).catch(()=>null);if(f&&f.length!==1)m=f.length?'Có nhiều hơn 1 người trong khung hình':'Không thấy khuôn mặt'}
+  if(!m&&an){an.getByteTimeDomainData(buf);if(Math.sqrt(buf.reduce((s,x)=>s+(x-128)**2,0)/buf.length)>25)m='Phát hiện tiếng nói/tiếng ồn lớn'}
+  n=m?n+1:0;if(n>=3){n=0;VIO?.(m)}},2000)}
+var toast=t=>{const n=$('nt');n.textContent='📢 '+t;n.style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>n.style.display='none',15000)};
+async function poll(){const r=await A('/notice').catch(()=>null);if(!r)return;if(r.done){clearInterval(NT);return run(submit)}
+ if(lastN===undefined)lastN=r.notice?r.notice.id:0;else if(r.notice&&r.notice.id!==lastN){lastN=r.notice.id;toast(r.notice.text)}}
+run(()=>intro().catch(e=>{app.innerHTML=card('<div class="card"><h2>⚠ '+esc(e.message)+'</h2><p class="m">Hãy kiểm tra lại đường link bài thi với giáo viên.</p></div>')}));
+</script>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TK=()=>localStorage.tk||'';
+const api=async(u,o={},h={})=>{const r=await fetch('/api'+u,{...o,headers:{...(typeof o.body==='string'?{'Content-Type':'application/json'}:{}),...(TK()?{Authorization:'Bearer '+TK()}:{}),...h}}).catch(()=>{throw new Error('Mất kết nối mạng, vui lòng thử lại')});
+ const d=await r.json().catch(()=>({}));if(r.status===401&&TK()&&!h['x-attempt']&&u!=='/login'){logout();throw new Error('Phiên đăng nhập đã hết hạn')}if(!r.ok)throw new Error(d.error||'Có lỗi xảy ra');return d};
+const P=o=>({method:'POST',body:JSON.stringify(o)}),run=f=>f().catch(e=>alert(e.message));
+const fmt=t=>new Date(String(t).replace(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d)Z?$/,'$1T$2Z')).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'});
+const guard=r=>{if(!TK()||localStorage.role!==r)location='/';else if($('nm'))$('nm').textContent=localStorage.name};
+const logout=()=>{['tk','role','name'].forEach(k=>localStorage.removeItem(k));location='/'};
+const status=e=>{const n=Date.now();return n<Date.parse(e.open_at)?['s2','⏳ Chưa mở']:n<Date.parse(e.close_at)?['s1','🟢 Đang mở']:['s3','⚪ Đã đóng']};
+const show=(v,ids)=>{ids.forEach(s=>$(s).classList.toggle('hide',s!==v));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));scrollTo(0,0)};
+const playVideo=id=>{$('vd').src='/api/recordings/'+id+'/file?t='+TK();dg.showModal()};
+const dur=(a,b)=>{const s=Math.max(0,Math.round((Date.parse(b)-Date.parse(a))/1e3));return Math.floor(s/60)+' phút '+s%60+' giây'};
+
+const root=$('root');
+function mount(n){root.innerHTML=$('h-'+n).innerHTML;const s=document.createElement('script');s.textContent=$('j-'+n).textContent;document.body.append(s);scrollTo(0,0)}
+mount(new URLSearchParams(location.search).get('exam')?'exam':!TK()||!localStorage.role?'login':localStorage.role==='admin'?'admin':'teacher');
+</script></body></html>
